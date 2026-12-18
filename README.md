@@ -4,6 +4,9 @@ Explore Goblint's local TD3 decisions in a self-contained HTML file. The OCaml
 executable reads traces and renders per-function CFGs with Graphviz. The embedded
 JavaScript viewer runs locally without a server or a build step of its own.
 
+See the [roadmap](ROADMAP.md) for ideas on tracing individual CFG transfers,
+watching domain values and explaining solver updates.
+
 ## Build
 
 Use an OCaml 4.14+ switch with Dune 3.8+, `yojson`, `re` and `ppx_blob`.
