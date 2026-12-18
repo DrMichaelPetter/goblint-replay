@@ -1,0 +1,79 @@
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Goblint replay</title>
+<header>
+  <h1>Goblint <span>replay</span></h1>
+  <span id="summary"></span>
+  <button id="help">Shortcuts</button>
+</header>
+<div id="warnings"></div>
+<nav>
+  <button id="first" title="First match (Home)">|◀</button>
+  <button id="prev" title="Previous match (←)">◀</button>
+  <button id="play">Play</button>
+  <button id="next" title="Next match (→)">▶</button>
+  <button id="last" title="Last match (End)">▶|</button>
+  <input id="seek" type="range" min="0" aria-label="Seek through matching decisions">
+  <output id="position"></output>
+</nav>
+<div class="filters">
+  <select id="fun" aria-label="Function"><option value="">All functions</option></select>
+  <select id="context" aria-label="Context"><option value="">All contexts</option></select>
+  <select id="node" aria-label="Node"><option value="">All nodes</option></select>
+  <select id="op" aria-label="Operation"><option value="">All operations</option>
+    <option>Evaluate</option><option>Widen</option><option>Narrow</option>
+  </select>
+  <label><input id="changed" type="checkbox"> Changes only</label>
+  <input id="search" type="search" placeholder="Search trace messages  /" aria-label="Search trace messages">
+  <button id="clear">Reset filters</button>
+</div>
+<main>
+  <section id="timeline">
+    <h2>Decisions <small id="matches"></small></h2>
+    <div id="history"></div>
+  </section>
+  <section id="flow">
+    <h2><span id="functionName">Control flow</span>
+      <button id="zoomOut" aria-label="Zoom out">−</button>
+      <button id="fit">Fit</button>
+      <button id="zoomIn" aria-label="Zoom in">+</button>
+    </h2>
+    <div id="viewport"><div id="graph"></div></div>
+    <small>Click a node for its state at this step. Blue marks the active decision.</small>
+    <div id="peek"></div>
+    <div id="watches"></div>
+  </section>
+  <section id="inspector">
+    <h2><span id="title"></span><small id="status"></small></h2>
+    <code id="label"></code>
+    <div id="location"></div>
+    <div class="actions">
+      <button id="previousVisit">↑ Previous visit</button>
+      <button id="nextVisit">↓ Next visit</button>
+      <button id="reuse">Reused result</button>
+    </div>
+    <details><summary>Equation stack &amp; context</summary><div id="stack"></div><pre id="ctx"></pre></details>
+    <div class="actions">
+      <input id="watch" type="search" placeholder="Watch lines (regex), e.g. i ->" aria-label="Watch regex">
+      <label><input type="checkbox" id="diff" checked> Highlight changes</label>
+    </div>
+    <small id="watchError"></small>
+    <div id="values"></div>
+  </section>
+  <section id="trace">
+    <h2>Trace messages <small id="count"></small></h2>
+    <div id="channels"></div>
+    <div id="messages"></div>
+  </section>
+</main>
+<dialog id="keys">
+  <form method="dialog"><button>Close</button></form>
+  <h2>Keyboard shortcuts</h2>
+  <p>← / → &nbsp; Previous / next matching decision</p>
+  <p>Shift + ← / → &nbsp; Previous / next change</p>
+  <p>↑ / ↓ &nbsp; Previous / next visit to this node in this context</p>
+  <p>Home / End &nbsp; First / last match</p>
+  <p>Space &nbsp; Play / pause</p>
+  <p>/ &nbsp; Search trace messages</p>
+  <small>Filters affect navigation. Historical states use all decisions.</small>
+</dialog>

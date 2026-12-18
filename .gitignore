@@ -1,0 +1,9 @@
+/_build/
+/_opam
+
+# Output from the README examples
+/cfgs/
+/replay.html
+/calls.html
+/replay.json
+/trace.txt

@@ -1,0 +1,73 @@
+:root { color-scheme:light; --ink:#192f45; --quiet:#586d81; --border:#d8e1e9; --blue:#145abe }
+* { box-sizing:border-box }
+body { background:#f3f6f9; color:var(--ink); margin:0 auto; max-width:1920px; padding:16px 2vw; font:14px/1.5 system-ui,sans-serif }
+header,nav,.filters,.actions,h2,#channels { display:flex; flex-wrap:wrap; gap:8px; align-items:center }
+h1 { margin:0 10px 0 0; font-size:23px; letter-spacing:-.7px }
+h1 span { color:var(--blue) }
+#summary,small,#location { color:var(--quiet); font-size:13px; font-weight:400 }
+#help,#status,#matches { margin-left:auto }
+nav { margin:16px 0 10px }
+input,select,button { accent-color:var(--blue); font:inherit; color:inherit; min-width:0 }
+button,select,input[type=search] { padding:6px 10px; background:white; border:1px solid #cbd6e0; border-radius:6px }
+button,select,summary,label,input[type=range] { cursor:pointer }
+button:hover:enabled,button.active { background:#e6effc; border-color:#99bae9; color:#124c98 }
+button:disabled { opacity:.45; cursor:default }
+#play { min-width:70px; color:white; background:var(--blue); border-color:var(--blue) }
+#seek,#search,#watch { flex:1; min-width:145px }
+#position { min-width:108px; font-variant-numeric:tabular-nums; text-align:right }
+#warnings:not(:empty),#watchError:not(:empty) { display:block; margin-top:10px; background:#fff0d6; padding:8px; color:#814800 }
+main { margin-top:14px; display:grid; gap:12px; grid-template-columns:215px minmax(270px,32%) minmax(0,1fr) }
+section,dialog { background:white; border:1px solid var(--border); border-radius:10px; padding:14px; min-width:0; color:inherit }
+h2 { font-size:16px; margin:0 0 8px }
+.actions { margin:12px 0 }
+#history { overflow:auto; height:clamp(380px,52vh,740px) }
+#history button { padding:5px 6px; width:100%; display:grid; grid-template-columns:36px 1fr auto; text-align:left; height:34px; border-color:transparent; font-size:13px; align-items:center }
+#history button span { overflow:hidden; white-space:nowrap; text-overflow:ellipsis }
+#history button.active { border-color:#99bae9 }
+#history small { font-size:12px }
+.Widen { color:#a95309 }
+.Narrow { color:#723aae }
+#functionName { flex:1; overflow-wrap:anywhere }
+h2 button { font-size:13px; padding:3px 8px }
+#viewport { height:clamp(275px,37vh,540px); overflow:auto; background:#f9fbfd; border-radius:6px }
+#graph { height:100% }
+svg { width:100%; height:100%; display:block }
+.graph>polygon { fill:transparent }
+.node :is(ellipse,polygon) { fill:white; stroke:#9baaba }
+.node.seen :is(ellipse,polygon) { fill:#dff4e9; stroke:#48a27a }
+.node.current :is(ellipse,polygon) { fill:var(--blue); stroke:#113f81 }
+.node.current text { fill:white }
+.node { cursor:pointer }
+.node:hover :is(ellipse,polygon),.node.pinned :is(ellipse,polygon) { stroke:#d8890b; stroke-width:2.5 }
+svg text { fill:var(--ink) }
+.edge path { stroke:#65798b; fill:none }
+.edge polygon { fill:#65798b; stroke:#65798b }
+#peek { margin-top:10px }
+#peek button { font-size:12px; margin:4px }
+#watches { max-height:160px; overflow:auto }
+#watches button { display:flex; text-align:left; gap:8px; width:100%; padding:3px; border:0 }
+#watches small { min-width:48px }
+#inspector { overflow:auto; max-height:clamp(450px,61vh,810px) }
+pre,code { font:13px/1.45 ui-monospace,monospace; white-space:pre-wrap; overflow-wrap:anywhere }
+pre { background:#f6f8fb; padding:7px; margin:4px 0; max-height:250px; overflow:auto }
+#location { overflow-wrap:anywhere }
+summary { padding:5px 0; font-weight:600 }
+details { border-bottom:1px solid var(--border) }
+summary code { font-weight:400; color:var(--blue) }
+mark { background:#fff0bb; color:inherit }
+#trace { grid-column:1/-1 }
+#messages { max-height:35vh; overflow:auto; margin-top:8px }
+#messages summary { font-weight:400; word-break:break-word }
+#messages strong { color:var(--blue) }
+#channels label { font-size:13px; background:#f3f6f9; border-radius:5px; padding:3px 8px }
+dialog form { float:right }
+dialog::backdrop { background:#162b4355 }
+@media(max-width:1000px) {
+  main { grid-template-columns: minmax(195px,1fr) 2fr }
+  #inspector { grid-column:1/-1 }
+}
+@media(max-width:620px) {
+  main { display:block }
+  section { margin-bottom:10px }
+  #history { height:160px }
+}

@@ -1,0 +1,5 @@
+(library
+ (name replay)
+ (libraries yojson re unix)
+ (preprocess (pps ppx_blob))
+ (preprocessor_deps (glob_files ../viewer/*)))
